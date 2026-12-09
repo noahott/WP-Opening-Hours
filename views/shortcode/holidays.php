@@ -24,8 +24,8 @@ extract( $this->data['attributes'] );
  * @var         $date_format        string w/ PHP date format
  */
 
-$class_holiday = esc_js($class_holiday);
-$class_highlighted = esc_js($class_highlighted);
+$class_holiday = esc_attr($class_holiday);
+$class_highlighted = esc_attr($class_highlighted);
 
 if ( !count( $holidays ) )
 	return;
@@ -45,13 +45,13 @@ if ( ! empty( $title ) ) {
     $highlighted = ($highlight && $holiday->isActive()) ? $class_highlighted : '';
     ?>
     <tr class="<?php echo $class_holiday; ?> <?php echo $highlighted; ?>">
-      <td class="col-name"><?php echo $holiday->getName(); ?></td>
+      <td class="col-name"><?php echo esc_html($holiday->getName()); ?></td>
 
       <?php if (Dates::compareDate($holiday->getStart(), $holiday->getEnd()) === 0) : ?>
-        <td class="col-date" colspan="2"><?php echo Dates::format($date_format, $holiday->getStart()); ?></td>
+        <td class="col-date" colspan="2"><?php echo esc_html(Dates::format($date_format, $holiday->getStart())); ?></td>
       <?php else: ?>
-        <td class="col-date-start"><?php echo Dates::format($date_format, $holiday->getStart()); ?></td>
-        <td class="col-date-end"><?php echo Dates::format($date_format, $holiday->getEnd()); ?></td>
+        <td class="col-date-start"><?php echo esc_html(Dates::format($date_format, $holiday->getStart())); ?></td>
+        <td class="col-date-end"><?php echo esc_html(Dates::format($date_format, $holiday->getEnd())); ?></td>
       <?php endif; ?>
     </tr>
     <?php endforeach; ?>

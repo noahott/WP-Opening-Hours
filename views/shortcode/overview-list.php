@@ -31,7 +31,7 @@ $description = $set->getDescription();
 
 <dl class="op-list op-list-overview">
   <?php if ($show_description && !empty($description)) : ?>
-    <dt class="op-cell op-cell-description"><?php echo $description; ?></dt>
+    <dt class="op-cell op-cell-description"><?php echo wp_kses_post($description); ?></dt>
   <?php endif; ?>
 
   <?php foreach ($days as $dayData) : ?>

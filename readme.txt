@@ -2,7 +2,7 @@
 Contributors: janizde
 Tags: opening hours,business hours,hours,table,overview,date,time,widget,shortcode,status,currently open,bar,restaurant
 Tested up to: 5.7.2
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Requires at least: 4.0.0
 Donate link: https://github.com/janizde/WP-Opening-Hours#donate
 License: GPLv2 or later
@@ -93,6 +93,10 @@ Please read the section on [contributing to translations](https://github.com/jan
 If you found a bug you would like to fix feel free to [contribute to the project on GitHub](https://github.com/janizde/WP-Opening-Hours#contributing-to-code).
 
 == Changelog ==
+
+= 2.3.1 =
+* Security: escape shortcode attributes, set/holiday/irregular-opening names and descriptions, JSON-LD output and admin form values (fixes CVE-2022-4752 and the admin stored XSS)
+* Update URI points at the fork, so wordpress.org updates do not replace it
 
 = 2.3.0 =
 
