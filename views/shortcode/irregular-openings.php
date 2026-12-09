@@ -24,7 +24,7 @@ extract( $this->data['attributes'] );
  * @var         $time_format        string w/ PHP time format
  */
 
-$class_highlighted = esc_js($class_highlighted);
+$class_highlighted = esc_attr($class_highlighted);
 
 if ( !count( $irregular_openings ) )
 	return;
@@ -44,7 +44,7 @@ if ( ! empty( $title ) ) {
     $highlighted = ($highlight && $io->isInEffect()) ? $class_highlighted : '';
   ?>
     <tr class="op-irregular-opening <?php echo $highlighted; ?>">
-      <td class="col-name"><?php echo $io->getName(); ?></td>
+      <td class="col-name"><?php echo esc_html($io->getName()); ?></td>
       <td class="col-date"><?php echo Dates::format($date_format, $io->getDate()); ?></td>
       <td class="col-time"><?php echo $io->getFormattedTimeRange($time_format); ?></td>
     </tr>

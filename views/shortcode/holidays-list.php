@@ -24,8 +24,8 @@ extract( $this->data['attributes'] );
  * @var         $date_format        string w/ PHP date format
  */
 
-$class_holiday = esc_js($class_holiday);
-$class_highlighted = esc_js($class_highlighted);
+$class_holiday = esc_attr($class_holiday);
+$class_highlighted = esc_attr($class_highlighted);
 
 if ( !count( $holidays ) )
 	return;
@@ -43,7 +43,7 @@ if ( ! empty( $title ) ) {
     foreach ($holidays as $holiday) :
     $highlighted = ($highlight && $holiday->isActive()) ? $class_highlighted : '';
     ?>
-    <dt class="<?php echo $highlighted; ?>"><?php echo $holiday->getName(); ?></dt>
+    <dt class="<?php echo $highlighted; ?>"><?php echo esc_html($holiday->getName()); ?></dt>
     <dd class="<?php echo $highlighted; ?>"><?php echo $holiday->getFormattedDateRange($date_format); ?></dd>
     <?php endforeach; ?>
 </dl>

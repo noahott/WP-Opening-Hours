@@ -93,6 +93,7 @@ abstract class AbstractShortcode extends AbstractModule {
 
     $attributes = Helpers::unsetEmptyValues($attributes);
     $attributes = shortcode_atts($this->defaultAttributes, $attributes, $this->shortcodeTag);
+    $attributes = $this->sanitizeAttributes($attributes);
 
     if (!array_key_exists('shortcode', $attributes)) {
       $attributes['shortcode'] = $this;
@@ -158,6 +159,33 @@ abstract class AbstractShortcode extends AbstractModule {
 
     $view = new ViewRenderer($templatePathAbs, $data);
     return $view->getContents();
+  }
+
+  /**
+   * Makes every string attribute safe to print (CVE-2022-4752: shortcode
+   * attributes are author-controlled and the templates print them as HTML).
+   * Wrapper and text attributes keep the HTML a post may contain (wp_kses_post),
+   * class attributes are reduced to valid class names.
+   *
+   * @param     array $attributes The shortcode attributes
+   *
+   * @return    array     The sanitized attributes
+   */
+  protected function sanitizeAttributes(array $attributes) {
+    foreach ($attributes as $key => $value) {
+      if (!is_string($value)) {
+        continue;
+      }
+
+      if (strpos($key, 'class') !== false) {
+        $classes = preg_split('/\s+/', $value, -1, PREG_SPLIT_NO_EMPTY);
+        $attributes[$key] = implode(' ', array_filter(array_map('sanitize_html_class', $classes)));
+      } else {
+        $attributes[$key] = wp_kses_post($value);
+      }
+    }
+
+    return $attributes;
   }
 
   /**

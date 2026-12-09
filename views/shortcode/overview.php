@@ -32,7 +32,7 @@ $description = $set->getDescription();
 <table class="op-table op-table-overview">
   <?php if ($show_description && !empty($description)) : ?>
     <tr class="op-row op-row-description">
-      <td class="op-cell op-cell-description" colspan="2"><?php echo $description; ?></td>
+      <td class="op-cell op-cell-description" colspan="2"><?php echo wp_kses_post($description); ?></td>
     </tr>
   <?php endif; ?>
 
