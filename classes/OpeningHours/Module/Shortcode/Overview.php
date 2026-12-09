@@ -134,7 +134,7 @@ class Overview extends AbstractShortcode {
           $markup .= sprintf(
             '<span class="op-period-time %s">%s</span>',
             $highlightedPeriod,
-            $period->getFormattedTimeRange($attributes['time_format'])
+            esc_html($period->getFormattedTimeRange($attributes['time_format']))
           );
         }
         $dayData['periodsMarkup'] = $markup;
@@ -162,7 +162,8 @@ class Overview extends AbstractShortcode {
     $date = Dates::format(Dates::getDateFormat(), $io->getStart());
     $markup = '';
 
-    $heading = $attributes['hide_io_date'] ? $name : sprintf('%s (%s)', $name, $date);
+    // Escape after composing: a format string can produce markup kses never saw.
+    $heading = esc_html($attributes['hide_io_date'] ? $name : sprintf('%s (%s)', $name, $date));
 
     $now = Dates::getNow();
     $highlighted =
@@ -172,8 +173,8 @@ class Overview extends AbstractShortcode {
 
     $markup .= sprintf('<span class="op-period-time irregular-opening %s">%s</span>', $highlighted, $heading);
 
-    $time_start = $io->getStart()->format($attributes['time_format']);
-    $time_end = $io->getEnd()->format($attributes['time_format']);
+    $time_start = esc_html($io->getStart()->format($attributes['time_format']));
+    $time_end = esc_html($io->getEnd()->format($attributes['time_format']));
 
     $markup .= sprintf('<span class="op-period-time %s">%s – %s</span>', $highlighted, $time_start, $time_end);
     return $markup;
@@ -186,6 +187,6 @@ class Overview extends AbstractShortcode {
    * @return    string              The holiday markup
    */
   public static function renderHoliday(Holiday $holiday) {
-    return '<span class="op-period-time op-closed holiday">' . $holiday->getName() . '</span>';
+    return '<span class="op-period-time op-closed holiday">' . esc_html($holiday->getName()) . '</span>';
   }
 }

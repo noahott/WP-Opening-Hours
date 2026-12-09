@@ -28,14 +28,16 @@ if ( ! empty( $title ) ) {
 	echo $before_title . $title . $after_title;
 }
 
-echo '<span class="' . $classes . '">' . $text . '</span>';
+// The texts are composed with sprintf/date formats after attribute sanitizing,
+// so they are cleaned again here.
+echo '<span class="' . $classes . '">' . wp_kses_post($text) . '</span>';
 
 if ( !$is_open && isset($next_string) && is_string($next_string) ) {
-	echo '<span class="op-next-period ' . $next_period_classes . '">' . $next_string . '</span>';
+	echo '<span class="op-next-period ' . $next_period_classes . '">' . wp_kses_post($next_string) . '</span>';
 }
 
 if (isset($today_string) && is_string($today_string) && strlen($today_string) > 0) {
-  echo '<span class="op-today">'. $today_string .'</span>';
+  echo '<span class="op-today">'. wp_kses_post($today_string) .'</span>';
 }
 
 echo $after_widget;

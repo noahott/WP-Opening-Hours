@@ -44,7 +44,7 @@ if ( ! empty( $title ) ) {
     $highlighted = ($highlight && $holiday->isActive()) ? $class_highlighted : '';
     ?>
     <dt class="<?php echo $highlighted; ?>"><?php echo esc_html($holiday->getName()); ?></dt>
-    <dd class="<?php echo $highlighted; ?>"><?php echo $holiday->getFormattedDateRange($date_format); ?></dd>
+    <dd class="<?php echo $highlighted; ?>"><?php echo esc_html($holiday->getFormattedDateRange($date_format)); ?></dd>
     <?php endforeach; ?>
 </dl>
 

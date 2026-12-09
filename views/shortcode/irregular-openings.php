@@ -45,8 +45,8 @@ if ( ! empty( $title ) ) {
   ?>
     <tr class="op-irregular-opening <?php echo $highlighted; ?>">
       <td class="col-name"><?php echo esc_html($io->getName()); ?></td>
-      <td class="col-date"><?php echo Dates::format($date_format, $io->getDate()); ?></td>
-      <td class="col-time"><?php echo $io->getFormattedTimeRange($time_format); ?></td>
+      <td class="col-date"><?php echo esc_html(Dates::format($date_format, $io->getDate())); ?></td>
+      <td class="col-time"><?php echo esc_html($io->getFormattedTimeRange($time_format)); ?></td>
     </tr>
   <?php endforeach; ?>
   </tbody>

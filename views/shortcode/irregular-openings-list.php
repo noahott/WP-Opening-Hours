@@ -43,7 +43,7 @@ if ( ! empty( $title ) ) {
     $highlighted = ($highlight && $io->isInEffect()) ? $class_highlighted : '';
   ?>
     <dt class="col-name <?php echo $highlighted; ?>"><?php echo esc_html($io->getName()); ?></dt>
-    <dd class="col-date col-time <?php echo $highlighted; ?>"><?php echo Dates::format($date_format, $io->getDate()); ?><br /><?php echo $io->getFormattedTimeRange($time_format); ?></dd>
+    <dd class="col-date col-time <?php echo $highlighted; ?>"><?php echo esc_html(Dates::format($date_format, $io->getDate())); ?><br /><?php echo esc_html($io->getFormattedTimeRange($time_format)); ?></dd>
   <?php endforeach; ?>
 </dl>
 
