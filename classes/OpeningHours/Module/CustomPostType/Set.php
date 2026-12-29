@@ -35,7 +35,10 @@ class Set extends AbstractModule {
   /** Constructor */
   public function __construct() {
     $this->registerHookCallbacks();
+  }
 
+  /** Creates the Meta Boxes. Runs on init because their titles are translated in the constructors. */
+  public function createMetaBoxes() {
     static::$metaBoxes = array(
       'OpeningHours' => MetaBox\OpeningHours::getInstance(),
       'Holidays' => MetaBox\Holidays::getInstance(),
@@ -47,6 +50,7 @@ class Set extends AbstractModule {
   /** Register Hook Callbacks */
   public function registerHookCallbacks() {
     add_action('init', array($this, 'registerPostType'));
+    add_action('init', array($this, 'createMetaBoxes'));
     add_action('admin_menu', array($this, 'cleanUpMenu'));
   }
 
