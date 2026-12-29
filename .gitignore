@@ -1,7 +1,6 @@
 .idea
 node_modules
 npm-debug.log
-dist
 wp-opening-hours
 wp-opening-hours.zip
 /vendor/
